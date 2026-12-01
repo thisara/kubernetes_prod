@@ -1,8 +1,8 @@
 resource "aws_iam_role" "terraform_prod" {
-  name               = var.role_name
-  assume_role_policy = data.aws_iam_policy_document.trust.json
+  name                 = var.role_name
+  assume_role_policy   = data.aws_iam_policy_document.trust.json
   max_session_duration = 3600
-  tags = { ManagedBy = "bootstrap", Environment = "production" }
+  tags                 = { ManagedBy = "bootstrap", Environment = "production" }
 }
 
 resource "aws_iam_policy" "eks" {
@@ -35,13 +35,19 @@ resource "aws_iam_policy" "iam" {
   policy = data.aws_iam_policy_document.iam.json
 }
 
+resource "aws_iam_policy" "codebuild" {
+  name   = "${var.role_name}-codebuild"
+  policy = data.aws_iam_policy_document.codebuild.json
+}
+
 resource "aws_iam_role_policy_attachment" "execution" {
   for_each = {
-    eks     = aws_iam_policy.eks.arn
-    network = aws_iam_policy.network.arn
-    s3      = aws_iam_policy.s3.arn
-    iam     = aws_iam_policy.iam.arn
-    sm      = aws_iam_policy.sm.arn
+    eks       = aws_iam_policy.eks.arn
+    network   = aws_iam_policy.network.arn
+    s3        = aws_iam_policy.s3.arn
+    iam       = aws_iam_policy.iam.arn
+    sm        = aws_iam_policy.sm.arn
+    codebuild = aws_iam_policy.codebuild.arn
   }
   role       = aws_iam_role.terraform_prod.name
   policy_arn = each.value
@@ -54,8 +60,8 @@ resource "aws_iam_user_policy" "assume" {
   policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
-      Effect = "Allow"
-      Action = "sts:AssumeRole"
+      Effect   = "Allow"
+      Action   = "sts:AssumeRole"
       Resource = aws_iam_role.terraform_prod.arn
     }]
   })

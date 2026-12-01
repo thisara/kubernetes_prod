@@ -25,8 +25,14 @@ terraform {
 provider "aws" {
   region = "ap-southeast-2"
 
-  assume_role {
-    role_arn     = var.iam_assume_role
-    session_name = "terraform-infrastructure"
+  dynamic "assume_role" {
+    for_each = var.iam_assume_role == null ? [] : [
+      var.iam_assume_role
+    ]
+
+    content {
+      role_arn     = assume_role.value
+      session_name = "terraform-infrastructure"
+    }
   }
 }

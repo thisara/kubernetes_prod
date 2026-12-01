@@ -1,0 +1,156 @@
+name: EKS Infrastructure Deployment
+
+on:
+  workflow_dispatch:
+    inputs:
+      terraform_action:
+        description: "Terraform operation"
+        required: true
+        default: plan
+        type: choice
+        options:
+          - plan
+          - apply
+          - destroy
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: eks-infrastructure-deployment
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION }}
+  TF_IN_AUTOMATION: "true"
+  TF_INPUT: "false"
+
+jobs:
+  terraform:
+    if: github.ref == 'refs/heads/feature/codebuild-deployment-platform'
+
+    name: Terraform Infrastructure
+    
+    #must match with the codebuild name
+    runs-on:
+      - eks-infrastructure-runner-${{ github.run_id }}-${{ github.run_attempt }}
+
+    timeout-minutes: 120
+
+    defaults:
+      run:
+        shell: bash
+        working-directory: iaac_repo/terraform
+
+    steps:
+      # ---------------------------------------------------
+      # Checkout repository
+      # ---------------------------------------------------
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # ---------------------------------------------------
+      # Configure AWS Credentials using OIDC
+      # ---------------------------------------------------
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6.3.0
+        with:
+          role-to-assume: ${{ vars.AWS_TERRAFORM_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+          role-session-name: terraform-infrastructure-${{ github.run_id }}
+
+      # ---------------------------------------------------
+      # Verify AWS execution identity
+      # ---------------------------------------------------
+
+      - name: Verify AWS identity
+        run: aws sts get-caller-identity
+
+      # ---------------------------------------------------
+      # Install Terraform
+      # ---------------------------------------------------
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ vars.TERRAFORM_VERSION }}
+          terraform_wrapper: false
+
+      - name: Verify Terraform
+        run: terraform version
+
+      # ---------------------------------------------------
+      # Initialise Terraform
+      # ---------------------------------------------------
+
+      - name: Terraform Init
+        run: terraform init -input=false
+
+      # ---------------------------------------------------
+      # Validate Terraform
+      # ---------------------------------------------------
+
+      - name: Terraform Validate
+        run: terraform validate
+
+      # ---------------------------------------------------
+      # Terraform Plan
+      # ---------------------------------------------------
+
+      - name: Terraform Plan
+        if: inputs.terraform_action != 'destroy'
+        run: |
+          terraform plan \
+            -input=false \
+            -lock-timeout=5m \
+            -var='terraform_role_arn=null' \
+            -out=tfplan
+
+      # ---------------------------------------------------
+      # Terraform Apply
+      # ---------------------------------------------------
+
+      - name: Terraform Apply
+        if: inputs.terraform_action == 'apply'
+        run: |
+          terraform apply \
+            -input=false \
+            -lock-timeout=5m \
+            tfplan
+
+      # ---------------------------------------------------
+      # Terraform Destroy Plan
+      # ---------------------------------------------------
+
+      - name: Terraform Destroy Plan
+        if: inputs.terraform_action == 'destroy'
+        run: |
+          terraform plan \
+            -destroy \
+            -input=false \
+            -lock-timeout=5m \
+            -var='terraform_role_arn=null' \
+            -out=tfplan-destroy
+
+      # ---------------------------------------------------
+      # Terraform Destroy
+      # ---------------------------------------------------
+
+      - name: Terraform Destroy
+        if: inputs.terraform_action == 'destroy'
+        run: |
+          terraform apply \
+            -input=false \
+            -lock-timeout=5m \
+            tfplan-destroy
+
+      # ---------------------------------------------------
+      # Cleanup Local Plan Files
+      # ---------------------------------------------------
+
+      - name: Cleanup
+        if: always()
+        run: rm -f tfplan tfplan-destroy

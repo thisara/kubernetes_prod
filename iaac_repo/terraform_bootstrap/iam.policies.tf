@@ -15,38 +15,38 @@ data "aws_iam_policy_document" "eks" {
   statement {
     sid = "ManageEKS"
     actions = [
-      "eks:CreateCluster", 
-      "eks:DescribeCluster", 
-      "eks:ListClusters", 
-      "eks:UpdateClusterConfig", 
-      "eks:UpdateClusterVersion", 
+      "eks:CreateCluster",
+      "eks:DescribeCluster",
+      "eks:ListClusters",
+      "eks:UpdateClusterConfig",
+      "eks:UpdateClusterVersion",
       "eks:DeleteCluster",
-      "eks:CreateNodegroup", 
-      "eks:DescribeNodegroup", 
-      "eks:ListNodegroups", 
-      "eks:UpdateNodegroupConfig", 
-      "eks:UpdateNodegroupVersion", 
+      "eks:CreateNodegroup",
+      "eks:DescribeNodegroup",
+      "eks:ListNodegroups",
+      "eks:UpdateNodegroupConfig",
+      "eks:UpdateNodegroupVersion",
       "eks:DeleteNodegroup",
-      "eks:CreateAddon", 
-      "eks:DescribeAddon", 
-      "eks:ListAddons", 
-      "eks:UpdateAddon", 
+      "eks:CreateAddon",
+      "eks:DescribeAddon",
+      "eks:ListAddons",
+      "eks:UpdateAddon",
       "eks:DeleteAddon",
-      "eks:CreatePodIdentityAssociation", 
-      "eks:DescribePodIdentityAssociation", 
-      "eks:ListPodIdentityAssociations", 
-      "eks:UpdatePodIdentityAssociation", 
+      "eks:CreatePodIdentityAssociation",
+      "eks:DescribePodIdentityAssociation",
+      "eks:ListPodIdentityAssociations",
+      "eks:UpdatePodIdentityAssociation",
       "eks:DeletePodIdentityAssociation",
-      "eks:CreateAccessEntry", 
-      "eks:DescribeAccessEntry", 
-      "eks:ListAccessEntries", 
-      "eks:UpdateAccessEntry", 
+      "eks:CreateAccessEntry",
+      "eks:DescribeAccessEntry",
+      "eks:ListAccessEntries",
+      "eks:UpdateAccessEntry",
       "eks:DeleteAccessEntry",
-      "eks:AssociateAccessPolicy", 
-      "eks:DisassociateAccessPolicy", 
+      "eks:AssociateAccessPolicy",
+      "eks:DisassociateAccessPolicy",
       "eks:ListAssociatedAccessPolicies",
-      "eks:TagResource", 
-      "eks:UntagResource", 
+      "eks:TagResource",
+      "eks:UntagResource",
       "eks:ListTagsForResource"
     ]
     resources = ["*"]
@@ -58,54 +58,54 @@ data "aws_iam_policy_document" "network" {
   statement {
     sid = "ManageVpcNetworking"
     actions = [
-      "ec2:CreateVpc", 
-      "ec2:DeleteVpc", 
-      "ec2:ModifyVpcAttribute", 
-      "ec2:DescribeVpcs", 
+      "ec2:CreateVpc",
+      "ec2:DeleteVpc",
+      "ec2:ModifyVpcAttribute",
+      "ec2:DescribeVpcs",
       "ec2:DescribeVpcAttribute",
-      "ec2:CreateSubnet", 
-      "ec2:DeleteSubnet", 
-      "ec2:ModifySubnetAttribute", 
+      "ec2:CreateSubnet",
+      "ec2:DeleteSubnet",
+      "ec2:ModifySubnetAttribute",
       "ec2:DescribeSubnets",
-      "ec2:CreateInternetGateway", 
-      "ec2:AttachInternetGateway", 
-      "ec2:DetachInternetGateway", 
-      "ec2:DeleteInternetGateway", 
+      "ec2:CreateInternetGateway",
+      "ec2:AttachInternetGateway",
+      "ec2:DetachInternetGateway",
+      "ec2:DeleteInternetGateway",
       "ec2:DescribeInternetGateways",
-      "ec2:CreateNatGateway", 
-      "ec2:DeleteNatGateway", 
+      "ec2:CreateNatGateway",
+      "ec2:DeleteNatGateway",
       "ec2:DescribeNatGateways",
-      "ec2:AllocateAddress", 
-      "ec2:ReleaseAddress", 
-      "ec2:DescribeAddresses", 
-      "ec2:AssociateAddress", 
+      "ec2:AllocateAddress",
+      "ec2:ReleaseAddress",
+      "ec2:DescribeAddresses",
+      "ec2:AssociateAddress",
       "ec2:DisassociateAddress",
-      "ec2:CreateRouteTable", 
-      "ec2:DeleteRouteTable", 
-      "ec2:DescribeRouteTables", 
-      "ec2:CreateRoute", 
-      "ec2:ReplaceRoute", 
+      "ec2:CreateRouteTable",
+      "ec2:DeleteRouteTable",
+      "ec2:DescribeRouteTables",
+      "ec2:CreateRoute",
+      "ec2:ReplaceRoute",
       "ec2:DeleteRoute",
-      "ec2:AssociateRouteTable", 
-      "ec2:DisassociateRouteTable", 
+      "ec2:AssociateRouteTable",
+      "ec2:DisassociateRouteTable",
       "ec2:ReplaceRouteTableAssociation",
-      "ec2:CreateSecurityGroup", 
-      "ec2:DeleteSecurityGroup", 
-      "ec2:DescribeSecurityGroups", 
-      "ec2:AuthorizeSecurityGroupIngress", 
+      "ec2:CreateSecurityGroup",
+      "ec2:DeleteSecurityGroup",
+      "ec2:DescribeSecurityGroups",
+      "ec2:AuthorizeSecurityGroupIngress",
       "ec2:AuthorizeSecurityGroupEgress",
-      "ec2:RevokeSecurityGroupIngress", 
-      "ec2:RevokeSecurityGroupEgress", 
-      "ec2:ModifySecurityGroupRules", 
+      "ec2:RevokeSecurityGroupIngress",
+      "ec2:RevokeSecurityGroupEgress",
+      "ec2:ModifySecurityGroupRules",
       "ec2:DescribeSecurityGroupRules",
-      "ec2:DescribeNetworkInterfaces", 
-      "ec2:DescribeAvailabilityZones", 
-      "ec2:DescribeInstanceTypes", 
+      "ec2:DescribeNetworkInterfaces",
+      "ec2:DescribeAvailabilityZones",
+      "ec2:DescribeInstanceTypes",
       "ec2:DescribeImages",
-      "ec2:CreateTags", 
-      "ec2:DeleteTags", 
-      "ec2:DescribeTags", 
-      "ec2:DescribeAccountAttributes", 
+      "ec2:CreateTags",
+      "ec2:DeleteTags",
+      "ec2:DescribeTags",
+      "ec2:DescribeAccountAttributes",
       "ec2:DescribeAddressesAttribute",
       "ec2:DescribeInstanceCreditSpecifications",
       "ec2:RunInstances",
@@ -130,41 +130,41 @@ data "aws_iam_policy_document" "s3" {
   statement {
     sid = "ManageBuckets"
     actions = [
-      "s3:CreateBucket", 
-      "s3:DeleteBucket", 
-      "s3:ListAllMyBuckets", 
-      "s3:ListBucket", 
+      "s3:CreateBucket",
+      "s3:DeleteBucket",
+      "s3:ListAllMyBuckets",
+      "s3:ListBucket",
       "s3:GetBucketLocation",
-      "s3:GetBucketPolicy", 
-      "s3:PutBucketPolicy", 
-      "s3:DeleteBucketPolicy", 
-      "s3:GetBucketVersioning", 
+      "s3:GetBucketPolicy",
+      "s3:PutBucketPolicy",
+      "s3:DeleteBucketPolicy",
+      "s3:GetBucketVersioning",
       "s3:PutBucketVersioning",
-      "s3:GetEncryptionConfiguration", 
-      "s3:PutEncryptionConfiguration", 
-      "s3:GetBucketPublicAccessBlock", 
-      "s3:PutBucketPublicAccessBlock", 
+      "s3:GetEncryptionConfiguration",
+      "s3:PutEncryptionConfiguration",
+      "s3:GetBucketPublicAccessBlock",
+      "s3:PutBucketPublicAccessBlock",
       "s3:DeleteBucketPublicAccessBlock",
-      "s3:GetBucketTagging", 
-      "s3:PutBucketTagging", 
-      "s3:DeleteBucketTagging", 
-      "s3:GetBucketOwnershipControls", 
-      "s3:PutBucketOwnershipControls", 
+      "s3:GetBucketTagging",
+      "s3:PutBucketTagging",
+      "s3:DeleteBucketTagging",
+      "s3:GetBucketOwnershipControls",
+      "s3:PutBucketOwnershipControls",
       "s3:DeleteBucketOwnershipControls",
-      "s3:GetBucketAcl", 
-      "s3:PutBucketAcl", 
-      "s3:GetBucketLogging", 
-      "s3:PutBucketLogging", 
-      "s3:GetBucketWebsite", 
-      "s3:PutBucketWebsite", 
+      "s3:GetBucketAcl",
+      "s3:PutBucketAcl",
+      "s3:GetBucketLogging",
+      "s3:PutBucketLogging",
+      "s3:GetBucketWebsite",
+      "s3:PutBucketWebsite",
       "s3:DeleteBucketWebsite",
-      "s3:GetLifecycleConfiguration", 
-      "s3:PutLifecycleConfiguration", 
-      "s3:GetBucketNotification", 
+      "s3:GetLifecycleConfiguration",
+      "s3:PutLifecycleConfiguration",
+      "s3:GetBucketNotification",
       "s3:PutBucketNotification",
-      "s3:GetObject", 
-      "s3:PutObject", 
-      "s3:DeleteObject", 
+      "s3:GetObject",
+      "s3:PutObject",
+      "s3:DeleteObject",
       "s3:ListBucketVersions",
       "s3:GetBucketCORS",
       "s3:GetAccelerateConfiguration",
@@ -181,29 +181,29 @@ data "aws_iam_policy_document" "boundary" {
   statement {
     sid = "ApprovedInfrastructureRoleCeiling"
     actions = [
-      "ec2:Describe*", 
-      "ec2:AssignPrivateIpAddresses", 
-      "ec2:UnassignPrivateIpAddresses", 
-      "ec2:CreateNetworkInterface", 
-      "ec2:DeleteNetworkInterface", 
-      "ec2:AttachNetworkInterface", 
-      "ec2:DetachNetworkInterface", 
+      "ec2:Describe*",
+      "ec2:AssignPrivateIpAddresses",
+      "ec2:UnassignPrivateIpAddresses",
+      "ec2:CreateNetworkInterface",
+      "ec2:DeleteNetworkInterface",
+      "ec2:AttachNetworkInterface",
+      "ec2:DetachNetworkInterface",
       "ec2:ModifyNetworkInterfaceAttribute",
-      "eks:DescribeCluster", 
+      "eks:DescribeCluster",
       "eks:DescribeUpdate",
-      "eks-auth:AssumeRoleForPodIdentity", 
-      "ecr:GetAuthorizationToken", 
-      "ecr:BatchCheckLayerAvailability", 
-      "ecr:GetDownloadUrlForLayer", 
+      "eks-auth:AssumeRoleForPodIdentity",
+      "ecr:GetAuthorizationToken",
+      "ecr:BatchCheckLayerAvailability",
+      "ecr:GetDownloadUrlForLayer",
       "ecr:BatchGetImage",
-      "logs:CreateLogGroup", 
-      "logs:CreateLogStream", 
-      "logs:PutLogEvents", 
-      "cloudwatch:PutMetricData", 
-      "s3:GetObject", 
+      "logs:CreateLogGroup",
+      "logs:CreateLogStream",
+      "logs:PutLogEvents",
+      "cloudwatch:PutMetricData",
+      "s3:GetObject",
       "s3:ListBucket",
       "s3:GetBucketCORS",
-      "secretsmanager:GetSecretValue", 
+      "secretsmanager:GetSecretValue",
       "kms:Decrypt",
       "ssm:UpdateInstanceInformation",
       "ssmmessages:CreateControlChannel",
@@ -216,9 +216,9 @@ data "aws_iam_policy_document" "boundary" {
 }
 
 #aws secrets_manager
-data "aws_iam_policy_document"  "sm" {
+data "aws_iam_policy_document" "sm" {
   statement {
-    sid = "ManageApplicationSecrets"
+    sid    = "ManageApplicationSecrets"
     effect = "Allow"
     actions = [
       "secretsmanager:CreateSecret",
@@ -237,8 +237,8 @@ data "aws_iam_policy_document"  "sm" {
 #aws iam policy
 data "aws_iam_policy_document" "iam" {
   statement {
-    sid = "CreateBoundedRoles"
-    actions = ["iam:CreateRole"]
+    sid       = "CreateBoundedRoles"
+    actions   = ["iam:CreateRole"]
     resources = ["arn:aws:iam::${var.account_id}:role/terraform-managed/*"]
     /*condition {
       test     = "StringEquals"
@@ -249,27 +249,27 @@ data "aws_iam_policy_document" "iam" {
   statement {
     sid = "ManageApprovedRoles"
     actions = [
-      "iam:GetRole", 
-      "iam:DeleteRole", 
-      "iam:UpdateAssumeRolePolicy", 
-      "iam:TagRole", 
+      "iam:GetRole",
+      "iam:DeleteRole",
+      "iam:UpdateAssumeRolePolicy",
+      "iam:TagRole",
       "iam:UntagRole",
-      "iam:AttachRolePolicy", 
-      "iam:DetachRolePolicy", 
-      "iam:ListAttachedRolePolicies", 
-      "iam:PutRolePolicy", 
-      "iam:GetRolePolicy", 
-      "iam:DeleteRolePolicy", 
+      "iam:AttachRolePolicy",
+      "iam:DetachRolePolicy",
+      "iam:ListAttachedRolePolicies",
+      "iam:PutRolePolicy",
+      "iam:GetRolePolicy",
+      "iam:DeleteRolePolicy",
       "iam:ListRolePolicies",
-      "iam:ListRoleTags", 
+      "iam:ListRoleTags",
       "iam:ListInstanceProfilesForRole",
       "iam:CreateServiceLinkedRole",
     ]
     resources = ["arn:aws:iam::${var.account_id}:role/terraform-managed/*"]
   }
   statement {
-    sid = "PassApprovedRolesToServices"
-    actions = ["iam:PassRole"]
+    sid       = "PassApprovedRolesToServices"
+    actions   = ["iam:PassRole"]
     resources = ["arn:aws:iam::${var.account_id}:role/terraform-managed/*"]
     condition {
       test     = "StringEquals"
@@ -285,13 +285,13 @@ data "aws_iam_policy_document" "iam" {
     resources = ["arn:aws:iam::${var.account_id}:policy/terraform-managed/*"]
   }
   statement {
-    sid = "ReadIAMMetadata"
-    actions = ["iam:ListRoles", "iam:ListPolicies", "iam:ListInstanceProfiles", "iam:GetInstanceProfile"]
+    sid       = "ReadIAMMetadata"
+    actions   = ["iam:ListRoles", "iam:ListPolicies", "iam:ListInstanceProfiles", "iam:GetInstanceProfile"]
     resources = ["*"]
   }
   statement {
-    sid = "ManageApprovedInstanceProfiles"
-    actions = ["iam:CreateInstanceProfile", "iam:DeleteInstanceProfile", "iam:AddRoleToInstanceProfile", "iam:RemoveRoleFromInstanceProfile", "iam:TagInstanceProfile"]
+    sid       = "ManageApprovedInstanceProfiles"
+    actions   = ["iam:CreateInstanceProfile", "iam:DeleteInstanceProfile", "iam:AddRoleToInstanceProfile", "iam:RemoveRoleFromInstanceProfile", "iam:TagInstanceProfile"]
     resources = ["arn:aws:iam::${var.account_id}:instance-profile/terraform-managed/*"]
   }
   #**AWS Service Roles
@@ -300,22 +300,22 @@ data "aws_iam_policy_document" "iam" {
     effect = "Allow"
 
     actions = [
-        "iam:CreateServiceLinkedRole"
+      "iam:CreateServiceLinkedRole"
     ]
 
     resources = [
-        "arn:aws:iam::${var.account_id}:role/aws-service-role/eks.amazonaws.com/AWSServiceRoleForAmazonEKS",
-        "arn:aws:iam::${var.account_id}:role/aws-service-role/eks-nodegroup.amazonaws.com/AWSServiceRoleForAmazonEKSNodegroup"
+      "arn:aws:iam::${var.account_id}:role/aws-service-role/eks.amazonaws.com/AWSServiceRoleForAmazonEKS",
+      "arn:aws:iam::${var.account_id}:role/aws-service-role/eks-nodegroup.amazonaws.com/AWSServiceRoleForAmazonEKSNodegroup"
     ]
 
     condition {
-        test     = "StringEquals"
-        variable = "iam:AWSServiceName"
+      test     = "StringEquals"
+      variable = "iam:AWSServiceName"
 
-        values = [
+      values = [
         "eks.amazonaws.com",
         "eks-nodegroup.amazonaws.com"
-        ]
+      ]
     }
   }
   statement {
@@ -323,16 +323,16 @@ data "aws_iam_policy_document" "iam" {
     effect = "Allow"
 
     actions = [
-        "iam:GetRole"
+      "iam:GetRole"
     ]
 
     resources = [
-        "arn:aws:iam::${var.account_id}:role/aws-service-role/eks.amazonaws.com/AWSServiceRoleForAmazonEKS",
-        "arn:aws:iam::${var.account_id}:role/aws-service-role/eks-nodegroup.amazonaws.com/AWSServiceRoleForAmazonEKSNodegroup"
+      "arn:aws:iam::${var.account_id}:role/aws-service-role/eks.amazonaws.com/AWSServiceRoleForAmazonEKS",
+      "arn:aws:iam::${var.account_id}:role/aws-service-role/eks-nodegroup.amazonaws.com/AWSServiceRoleForAmazonEKSNodegroup"
     ]
   }
   statement {
-    sid = "ListOIDCProviders"
+    sid    = "ListOIDCProviders"
     effect = "Allow"
     actions = [
       "iam:ListOpenIDConnectProviders"
@@ -340,7 +340,7 @@ data "aws_iam_policy_document" "iam" {
     resources = ["*"]
   }
   statement {
-    sid = "ReadGitHubOIDCProvider"
+    sid    = "ReadGitHubOIDCProvider"
     effect = "Allow"
     actions = [
       "iam:GetOpenIDConnectProvider"
@@ -348,7 +348,7 @@ data "aws_iam_policy_document" "iam" {
     resources = ["arn:aws:iam::${var.account_id}:oidc-provider/token.actions.githubusercontent.com"]
   }
   statement {
-    sid = "ManageGitHubOIDCProvider"
+    sid    = "ManageGitHubOIDCProvider"
     effect = "Allow"
     actions = [
       "iam:CreateOpenIDConnectProvider",
@@ -365,3 +365,55 @@ data "aws_iam_policy_document" "iam" {
   }
 }
 
+data "aws_iam_policy_document" "codebuild" {
+
+  statement {
+    sid    = "ManageCodeBuildProjects"
+    effect = "Allow"
+
+    actions = [
+      "codebuild:CreateProject",
+      "codebuild:UpdateProject",
+      "codebuild:DeleteProject",
+      "codebuild:BatchGetProjects",
+      "codebuild:CreateWebhook",
+      "codebuild:UpdateWebhook",
+      "codebuild:DeleteWebhook"
+    ]
+
+    resources = [
+      "arn:aws:codebuild:${var.aws_region}:${var.account_id}:project/eks-infrastructure-runner"
+    ]
+  }
+  statement {
+    sid    = "PassCodeBuildRole"
+    effect = "Allow"
+
+    actions = [
+      "iam:PassRole"
+    ]
+
+    resources = [
+      "arn:aws:iam::${var.account_id}:role/terraform-managed/eks-infrastructure-runner-role"
+    ]
+
+    condition {
+      test     = "StringEquals"
+      variable = "iam:PassedToService"
+      values   = ["codebuild.amazonaws.com"]
+    }
+  }
+  statement {
+    sid    = "ManageCodeBuildConnectionAccess"
+    effect = "Allow"
+
+    actions = [
+      "codeconnections:GetConnection",
+      "codeconnections:PassConnection"
+    ]
+
+    resources = [
+      var.github_connection_arn
+    ]
+  }
+}
