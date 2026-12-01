@@ -59,3 +59,6 @@ tfplan
 
 
 *.deb
+.aws/
+.codex/
+.agents/
