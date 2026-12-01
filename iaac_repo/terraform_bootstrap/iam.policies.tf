@@ -8,6 +8,37 @@ data "aws_iam_policy_document" "trust" {
       identifiers = ["arn:aws:iam::${var.account_id}:user/${var.bootstrap_user}"]
     }
   }
+  statement {
+    sid    = "GitHubActionsOIDCTrust"
+    effect = "Allow"
+
+    actions = [
+      "sts:AssumeRoleWithWebIdentity"
+    ]
+
+    principals {
+      type = "Federated"
+
+      identifiers = [
+        aws_iam_openid_connect_provider.github.arn
+      ]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:aud"
+      values   = ["sts.amazonaws.com"]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "token.actions.githubusercontent.com:sub"
+
+      values = [
+        "repo:thisara/kubernetes_prod:ref:refs/heads/master"
+      ]
+    }
+  }
 }
 
 #eks iam policy
