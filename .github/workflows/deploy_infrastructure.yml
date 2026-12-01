@@ -1,6 +1,12 @@
 name: EKS Infrastructure Deployment
 
 on:
+  push:
+    branches:
+      - master
+    paths:
+      - "iaac_repo/terraform/**"
+      - ".github/workflows/deploy-infrastructure.yml"
   workflow_dispatch:
     inputs:
       terraform_action:
@@ -28,7 +34,7 @@ env:
 
 jobs:
   terraform:
-    if: github.ref == 'refs/heads/feature/codebuild-deployment-platform'
+    if: github.ref == 'refs/heads/master'
 
     name: Terraform Infrastructure
     
