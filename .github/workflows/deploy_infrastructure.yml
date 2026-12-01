@@ -37,7 +37,7 @@ jobs:
     
     #must match with the codebuild name
     runs-on:
-      - eks-infrastructure-runner-${{ github.run_id }}-${{ github.run_attempt }}
+      - codebuild-eks-infrastructure-runner-${{ github.run_id }}-${{ github.run_attempt }}
 
     timeout-minutes: 120
 
