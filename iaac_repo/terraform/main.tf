@@ -18,31 +18,10 @@ data "aws_ami" "al2023" {
   }
 }
 
-module "remote_access" {
-    source = "./remote_access"
-
-    github_runner_url = var.github_runner_url
-    github_runner_token = var.github_runner_token
-
-    cluster_name = var.cluster_name
-    eks_cluster_arn = module.eks_cluster.eks_cluster_arn
-    file_api_vpc = module.eks_cluster.vpc_id
-    eks_cluster_security_group_id = module.eks_cluster.eks_cluster_security_group_id
-    aws_private_subnet_0 = module.eks_cluster.private_subnet_ids[0]
-    private_rt_association = module.eks_cluster.private_rt_association_ids
-    eks_access_host_ami_id = data.aws_ami.al2023.id
-    tags = var.tags
-
-    depends_on = [
-      module.eks_cluster,
-      module.devops_access
-    ]
-}
-
 module "eks_cluster" {
   source = "./eks_cluster"
 
-  iam_assume_role = var.iam_assume_role
+  #iam_assume_role = var.iam_assume_role
   bucket_name = var.bucket_name
   s3_iam_user = var.s3_iam_user
   aws_region = var.aws_region
