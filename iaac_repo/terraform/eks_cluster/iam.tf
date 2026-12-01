@@ -75,7 +75,7 @@ data "aws_iam_policy_document" "eks_node_assume_role" {
       variable = "token.actions.githubusercontent.com:sub"
 
       values = [
-        "repo:thisara/kubernetes_prod_gitops:ref:refs/heads/feature/codebuild-deployment-platform"
+        "repo:thisara/kubernetes_prod:ref:refs/heads/master"
       ]
     }
   }
