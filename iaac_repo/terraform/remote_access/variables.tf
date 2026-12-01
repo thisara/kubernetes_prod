@@ -3,16 +3,15 @@ variable "github_runner_url" {
   type        = string
 }
 
-variable "github_runner_token" {
-  description = "Fresh GitHub runner registration token from terraform.tfvars."
-  type        = string
-  sensitive   = true
-
-  validation {
-    condition     = length(trimspace(var.github_runner_token)) > 0
-    error_message = "Set github_runner_token in terraform.tfvars before applying."
-  }
-}
+#variable "github_runner_token" {
+#  description = "Fresh GitHub runner registration token from terraform.tfvars."
+#  type        = string
+#  sensitive   = true
+#  validation {
+#    condition     = length(trimspace(var.github_runner_token)) > 0
+#    error_message = "Set github_runner_token in terraform.tfvars before applying."
+#  }
+#}
 
 variable "eks_access_host_ami_id" {
   description = "Amazon Linux 2023 x86_64 AMI ID with SSM Agent installed."
@@ -53,4 +52,9 @@ variable "aws_private_subnet_0" {
 variable "private_rt_association" {
   description = "Private route table association"
   type        = list(string)
+}
+
+variable "runner_token_lambda_arn" {
+  description = "ARN of the Lambda function that generates GitHub runner registration tokens"
+  type        = string
 }

@@ -165,13 +165,16 @@ variable "github_runner_url" {
   type        = string
 }
 
-variable "github_runner_token" {
-  description = "Fresh GitHub runner registration token from terraform.tfvars."
-  type        = string
-  sensitive   = true
+#variable "github_runner_token" {
+#  description = "Fresh GitHub runner registration token from terraform.tfvars."
+#  type        = string
+#  sensitive   = true
+#  validation {
+#    condition     = length(trimspace(var.github_runner_token)) > 0
+#    error_message = "Set github_runner_token in terraform.tfvars before applying."
+#  }
+#}
 
-  validation {
-    condition     = length(trimspace(var.github_runner_token)) > 0
-    error_message = "Set github_runner_token in terraform.tfvars before applying."
-  }
+variable "github_owner" {
+  type = string
 }

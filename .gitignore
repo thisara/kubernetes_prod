@@ -59,3 +59,18 @@ tfplan
 
 
 *.deb
+
+
+# Lambda generated files
+**/build/
+**/lambda.zip
+**/__pycache__/
+
+# Private keys
+*.pem
+
+# Terraform sensitive files
+*.tfstate
+*.tfstate.*
+*.tfvars
+tfplan

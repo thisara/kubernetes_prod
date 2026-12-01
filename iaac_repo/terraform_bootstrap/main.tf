@@ -25,6 +25,11 @@ resource "aws_iam_policy" "sm" {
   policy = data.aws_iam_policy_document.sm.json
 }
 
+resource "aws_iam_policy" "lambda" {
+  name = "${var.role_name}-lambda"
+  policy = data.aws_iam_policy_document.lambda.json
+}
+
 /*resource "aws_iam_policy" "boundary" {
   name   = "${var.role_name}-created-role-boundary"
   policy = data.aws_iam_policy_document.boundary.json
@@ -42,6 +47,7 @@ resource "aws_iam_role_policy_attachment" "execution" {
     s3      = aws_iam_policy.s3.arn
     iam     = aws_iam_policy.iam.arn
     sm      = aws_iam_policy.sm.arn
+    lambda  = aws_iam_policy.lambda.arn
   }
   role       = aws_iam_role.terraform_prod.name
   policy_arn = each.value

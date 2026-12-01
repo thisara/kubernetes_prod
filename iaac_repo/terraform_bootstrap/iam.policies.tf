@@ -39,6 +39,7 @@ data "aws_iam_policy_document" "eks" {
       "eks:DeletePodIdentityAssociation",
       "eks:CreateAccessEntry", 
       "eks:DescribeAccessEntry", 
+      "eks:DescribeUpdate",
       "eks:ListAccessEntries", 
       "eks:UpdateAccessEntry", 
       "eks:DeleteAccessEntry",
@@ -230,7 +231,37 @@ data "aws_iam_policy_document"  "sm" {
       "secretsmanager:UntagResource",
       "secretsmanager:GetResourcePolicy"
     ]
-    resources = ["arn:aws:secretsmanager:${var.aws_region}:${var.account_id}:secret:AWS_S3_ENC-*"]
+    resources = [
+      "arn:aws:secretsmanager:${var.aws_region}:${var.account_id}:secret:AWS_S3_ENC-*",
+      "arn:aws:secretsmanager:${var.aws_region}:${var.account_id}:secret:github/runner/app-credentials-*"
+    ]
+  }
+}
+
+# AWS Lambda
+data "aws_iam_policy_document" "lambda" {
+  statement {
+    sid    = "ManageRunnerTokenBrokerLambda"
+    effect = "Allow"
+
+    actions = [
+      "lambda:CreateFunction",
+      "lambda:GetFunction",
+      "lambda:GetFunctionConfiguration",
+      "lambda:UpdateFunctionCode",
+      "lambda:UpdateFunctionConfiguration",
+      "lambda:DeleteFunction",
+      "lambda:ListVersionsByFunction",
+      "lambda:ListTags",
+      "lambda:TagResource",
+      "lambda:UntagResource",
+      "lambda:GetPolicy",
+      "lambda:GetFunctionCodeSigningConfig"
+    ]
+
+    resources = [
+      "arn:aws:lambda:${var.aws_region}:${var.account_id}:function:github-runner-token-broker"
+    ]
   }
 }
 

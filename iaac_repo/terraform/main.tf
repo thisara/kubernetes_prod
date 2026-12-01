@@ -22,7 +22,8 @@ module "remote_access" {
     source = "./remote_access"
 
     github_runner_url = var.github_runner_url
-    github_runner_token = var.github_runner_token
+    
+    runner_token_lambda_arn = module.github_runner_token_broker.lambda_function_arn
 
     cluster_name = var.cluster_name
     eks_cluster_arn = module.eks_cluster.eks_cluster_arn
@@ -85,4 +86,19 @@ module "devops_access" {
   cluster_arn  = module.eks_cluster.eks_cluster_arn
 
   depends_on = [module.eks_cluster]
+}
+
+module "github_runner_token_broker" {
+  source = "./github_runner_token_broker"
+
+  function_name = "github-runner-token-broker"
+
+  github_owner = var.github_owner
+  github_repo  = var.github_repo
+
+  github_app_secret_name = "github/runner/app-credentials"
+
+#  permissions_boundary_arn = var.permissions_boundary_arn
+
+  tags = var.tags
 }

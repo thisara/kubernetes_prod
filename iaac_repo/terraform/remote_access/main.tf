@@ -228,6 +228,9 @@ resource "aws_instance" "eks_access_host" {
     # Install ASP.NET Core 10 Runtime
     dnf install -y aspnetcore-runtime-10.0
 
+    # Install jq
+    dnf install -y jq
+
     # Install GHA Runner
     mkdir -p /opt/actions-runner
     curl -fsSL https://github.com/actions/runner/releases/download/v2.338.2/actions-runner-linux-x64-2.338.2.tar.gz \
@@ -236,7 +239,38 @@ resource "aws_instance" "eks_access_host" {
 
     useradd --create-home --shell /bin/bash actions-runner
     chown -R actions-runner:actions-runner /opt/actions-runner
-    runner_token=$(printf '%s' '${base64encode(var.github_runner_token)}' | base64 --decode)
+    
+    #--token-retrieve-start
+
+    umask 077
+
+    response_file=$(mktemp /tmp/runner-token.XXXXXX)
+
+    invocation=$(aws lambda invoke \
+      --function-name "${var.runner_token_lambda_arn}" \
+      --region ap-southeast-2 \
+      --cli-binary-format raw-in-base64-out \
+      --payload '{}' \
+      "$response_file")
+
+    if ! echo "$invocation" | jq -e \
+      '(.StatusCode == 200) and (has("FunctionError") | not)' >/dev/null; then
+      rm -f "$response_file"
+      echo "Lambda invocation failed"
+      exit 1
+    fi
+
+    runner_token=$(jq -er '.token | select(type == "string" and length > 0)' "$response_file")
+
+    rm -f "$response_file"
+
+    if [ -z "$runner_token" ]; then
+      echo "Failed to retrieve GitHub runner token"
+      exit 1
+    fi
+
+    #--token-retrieve-end
+
     runner_url=$(printf '%s' '${base64encode(var.github_runner_url)}' | base64 --decode)
     cd /opt/actions-runner
     runuser -u actions-runner -- ./config.sh \
