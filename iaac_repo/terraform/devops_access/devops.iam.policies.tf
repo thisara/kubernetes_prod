@@ -11,7 +11,7 @@ data "aws_iam_policy_document" "github_deployer_trust" {
     principals {
       type = "Federated"
       identifiers = [
-        aws_iam_openid_connect_provider.github.arn
+        data.aws_iam_openid_connect_provider.github.arn
       ]
     }
 

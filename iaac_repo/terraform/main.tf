@@ -47,7 +47,8 @@ module "eks_cluster" {
 module "aws_resources" {
   source = "./aws_resources"
 
-  cluster_name = var.cluster_name
+  cluster_name = module.eks_cluster.eks_cluster_name
+  #cluster_name = var.cluster_name
 }
 
 module "devops_access" {
