@@ -145,7 +145,6 @@ jobs:
           terraform plan \
             -input=false \
             -lock-timeout=5m \
-            -var-file='terraform.tfvars' \
             -out=tfplan
 
       # ---------------------------------------------------
@@ -171,8 +170,19 @@ jobs:
             -destroy \
             -input=false \
             -lock-timeout=5m \
-            -var='terraform_role_arn=null' \
             -out=tfplan-destroy
+
+      # ---------------------------------------------------
+      # Terraform Destroy
+      # ---------------------------------------------------
+
+      - name: Review resources marked for destruction
+        run: |
+          terraform show -json tfplan | jq -r '
+            .resource_changes[]
+            | select(.change.actions | index("delete"))
+            | .address
+          '
 
       # ---------------------------------------------------
       # Terraform Destroy
