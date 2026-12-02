@@ -21,7 +21,6 @@ data "aws_ami" "al2023" {
 module "eks_cluster" {
   source = "./eks_cluster"
 
-  #iam_assume_role = var.iam_assume_role
   bucket_name = var.bucket_name
   s3_iam_user = var.s3_iam_user
   aws_region = var.aws_region

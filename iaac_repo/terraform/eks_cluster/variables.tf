@@ -104,7 +104,7 @@ variable "tags" {
   type        = map(string)
 }
 
-variable "iam_assume_role" {
+/*variable "iam_assume_role" {
   description = "Role to be assumed for installations"
   type = string
-}
+}*/
