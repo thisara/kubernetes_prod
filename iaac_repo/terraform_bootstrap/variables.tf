@@ -38,6 +38,11 @@ variable "github_branch" {
   type = string
 }
 
-variable "repository_id" {
+variable "github_repository_id" {
   type = string
+}
+
+variable "github_repository_owner_id" {
+  description = "GitHub repository owner immutable ID"
+  type        = string
 }
