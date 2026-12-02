@@ -145,7 +145,7 @@ jobs:
           terraform plan \
             -input=false \
             -lock-timeout=5m \
-            -var='terraform_role_arn=null' \
+            -var-file='terraform.tfvars' \
             -out=tfplan
 
       # ---------------------------------------------------
