@@ -37,3 +37,7 @@ variable "github_repository_name" {
 variable "github_branch" {
   type = string
 }
+
+variable "repository_id" {
+  type = string
+}
