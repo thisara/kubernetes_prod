@@ -128,12 +128,12 @@ variable "tags" {
   }
 }
 
-variable "iam_assume_role" {
+/*variable "iam_assume_role" {
   description = "Role to be assumed for installations"
   type = string
   default = null
   nullable = true
-}
+}*/
 
 #DEVOPS
 #GHA DEV OPS
