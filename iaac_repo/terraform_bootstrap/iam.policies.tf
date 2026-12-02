@@ -261,7 +261,9 @@ data "aws_iam_policy_document" "sm" {
       "secretsmanager:UntagResource",
       "secretsmanager:GetResourcePolicy"
     ]
-    resources = ["arn:aws:secretsmanager:${var.aws_region}:${var.account_id}:secret:AWS_S3_ENC-*"]
+    resources = [
+      "arn:aws:secretsmanager:${var.aws_region}:${var.account_id}:secret:AWS_S3_ENC-*",
+      "arn:aws:secretsmanager:ap-southeast-2:${var.account_id}:secret:github/runner/app-credentials-*"]
   }
 }
 
