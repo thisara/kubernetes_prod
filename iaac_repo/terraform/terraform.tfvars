@@ -55,3 +55,5 @@ github_org_id  = "477071"
 github_repo = "kubernetes_prod_gitops"
 github_repo_id = "1454766450"
 github_branch = "master"
+
+github_connection_arn = "arn:aws:codeconnections:ap-southeast-2:731770490737:connection/4013da43-3bd4-46f4-a3e7-29ec9057da66"
