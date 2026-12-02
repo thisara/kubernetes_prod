@@ -62,3 +62,6 @@ tfplan
 .aws/
 .codex/
 .agents/
+
+# Allow .tfvars files only inside iaac_repo/terraform
+!/iaac_repo/terraform/*.tfvars
