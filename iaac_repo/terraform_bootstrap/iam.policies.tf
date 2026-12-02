@@ -35,7 +35,7 @@ data "aws_iam_policy_document" "trust" {
       variable = "token.actions.githubusercontent.com:sub"
 
       values = [
-        "repo:thisara/kubernetes_prod:ref:refs/heads/master"
+        "repo:${var.github_repository_owner}/${var.github_repository_name}:ref:refs/heads/${var.github_branch}"
       ]
     }
   }

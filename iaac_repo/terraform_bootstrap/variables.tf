@@ -25,3 +25,15 @@ variable "resource_prefix" {
 variable "github_connection_arn" {
   type = string
 }
+
+variable "github_repository_owner" {
+  type = string
+}
+
+variable "github_repository_name" {
+  type = string
+}
+
+variable "github_branch" {
+  type = string
+}
