@@ -63,5 +63,12 @@ module "devops_access" {
   cluster_name = module.eks_cluster.eks_cluster_name
   cluster_arn  = module.eks_cluster.eks_cluster_arn
 
+  vpc_id             = module.eks_cluster.vpc_id
+  private_subnet_ids = module.eks_cluster.private_subnet_ids
+
+  cluster_security_group_id = module.eks_cluster.eks_cluster_security_group_id
+
+  github_connection_arn = var.github_connection_arn
+
   depends_on = [module.eks_cluster]
 }

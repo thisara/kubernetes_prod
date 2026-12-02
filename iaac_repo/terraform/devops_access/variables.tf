@@ -33,3 +33,23 @@ variable "cluster_arn" {
   description = "ARN of the EKS cluster"
   type        = string
 }
+
+variable "vpc_id" {
+  description = "VPC ID for the GitOps CodeBuild runner"
+  type        = string
+}
+
+variable "private_subnet_ids" {
+  description = "Private subnets for GitOps CodeBuild runners"
+  type        = list(string)
+}
+
+variable "cluster_security_group_id" {
+  description = "EKS cluster security group ID"
+  type        = string
+}
+
+variable "github_connection_arn" {
+  description = "Existing AWS CodeConnections GitHub connection ARN"
+  type        = string
+}

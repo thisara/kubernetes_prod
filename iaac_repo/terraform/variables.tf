@@ -161,3 +161,8 @@ variable "github_repo_id" {
   description = "GitHub repository ID"
   type        = string
 }
+
+variable "github_connection_arn" {
+  description = "Existing GitHub CodeConnections connection ARN"
+  type        = string
+}
