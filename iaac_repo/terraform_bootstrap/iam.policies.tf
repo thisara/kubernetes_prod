@@ -419,6 +419,36 @@ data "aws_iam_policy_document" "codebuild" {
     ]
   }
   statement {
+    sid    = "ManageGitOpsCodeBuildProject"
+    effect = "Allow"
+
+    actions = [
+      "codebuild:CreateProject",
+      "codebuild:UpdateProject",
+      "codebuild:DeleteProject",
+      "codebuild:BatchGetProjects",
+      "codebuild:CreateWebhook",
+      "codebuild:UpdateWebhook",
+      "codebuild:DeleteWebhook",
+      "codebuild:TagResource",
+      "codebuild:UntagResource"
+    ]
+
+    resources = [
+      "arn:aws:codebuild:ap-southeast-2:731770490737:project/eks-gitops-runner"
+    ]
+  }
+  statement {
+    sid    = "ListCodeBuildProjects"
+    effect = "Allow"
+
+    actions = [
+      "codebuild:ListProjects"
+    ]
+
+    resources = ["*"]
+  }
+  statement {
     sid    = "PassCodeBuildRole"
     effect = "Allow"
 
@@ -428,6 +458,24 @@ data "aws_iam_policy_document" "codebuild" {
 
     resources = [
       "arn:aws:iam::${var.account_id}:role/terraform-managed/eks-infrastructure-runner-role"
+    ]
+
+    condition {
+      test     = "StringEquals"
+      variable = "iam:PassedToService"
+      values   = ["codebuild.amazonaws.com"]
+    }
+  }
+  statement {
+    sid    = "PassGitOpsCodeBuildRole"
+    effect = "Allow"
+
+    actions = [
+      "iam:PassRole"
+    ]
+
+    resources = [
+      "arn:aws:iam::731770490737:role/terraform-managed/eks-gitops-codebuild-role"
     ]
 
     condition {

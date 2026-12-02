@@ -189,12 +189,11 @@ jobs:
       # ---------------------------------------------------
 
       - name: Terraform Destroy
-        if: inputs.terraform_action == 'destroy'
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.action == 'destroy' }}
         run: |
-          terraform apply \
-            -input=false \
-            -lock-timeout=5m \
-            tfplan-destroy
+          terraform destroy \
+            -auto-approve \
+            -input=false
 
       # ---------------------------------------------------
       # Cleanup Local Plan Files
