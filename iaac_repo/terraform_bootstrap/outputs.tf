@@ -42,4 +42,3 @@ output "terraform_assume_role_user_policy_id" {
   description = "ID of the bootstrap user assume-role policy"
   value       = aws_iam_user_policy.assume.id
 }
-
