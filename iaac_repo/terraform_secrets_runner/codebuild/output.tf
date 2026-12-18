@@ -7,11 +7,7 @@ output "codebuild_project_arn" {
 }
 
 output "codebuild_role_arn" {
-  value = aws_iam_role.secrets_runner.arn
-}
-
-output "codebuild_role_policy_name" {
-  value = aws_iam_role_policy.secrets_runner.name
+  value = data.aws_iam_role.secrets_runner.arn
 }
 
 output "codebuild_log_group_name" {
