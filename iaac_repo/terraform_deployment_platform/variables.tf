@@ -7,10 +7,6 @@ variable "account_id" {
   type = string
 }
 
-variable "terraform_role_arn" {
-  type = string
-}
-
 #variable "permissions_boundary_arn" {
 #  type = string
 #}
