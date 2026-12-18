@@ -1,68 +1,47 @@
-resource "aws_iam_role" "terraform_prod" {
-  name                 = var.role_name
-  assume_role_policy   = data.aws_iam_policy_document.trust.json
-  max_session_duration = 3600
-  tags                 = { ManagedBy = "bootstrap", Environment = "production" }
+module "iam" {
+  source = "./iam"
+
+  role_name                      = var.role_name
+  bootstrap_user                 = var.bootstrap_user
+  account_id                     = var.account_id
+  aws_region                     = var.aws_region
+  github_repository_owner        = var.github_repository_owner
+  github_repository_owner_id     = var.github_repository_owner_id
+  github_repository_name         = var.github_repository_name
+  github_repository_id           = var.github_repository_id
+  github_branch                  = var.github_branch
+  github_connection_arn          = var.github_connection_arn
+  oidc_provider_arn              = module.oidc.arn
+  environment                    = var.environment
+  runner_controller_name         = var.runner_controller_name
+  state_bucket                   = var.state_bucket
+  state_kms_key_arn              = var.state_kms_key_arn
+  workload_runner_names          = var.workload_runner_names
+  workload_runner_role_arns      = var.workload_runner_role_arns
+  runner_state_keys              = var.runner_state_keys
 }
 
-resource "aws_iam_policy" "eks" {
-  name   = "${var.role_name}-eks"
-  policy = data.aws_iam_policy_document.eks.json
+module "oidc" {
+  source = "./oidc"
+
+  url            = var.github_oidc_url
+  client_id_list = var.github_oidc_client_ids
+  tags           = var.github_oidc_tags
 }
 
-resource "aws_iam_policy" "network" {
-  name   = "${var.role_name}-network"
-  policy = data.aws_iam_policy_document.network.json
+module "runners" {
+  source = "./runners"
+
+  environment              = var.environment
+  runner_controller_name   = var.runner_controller_name
+  runner_admin_role_arn    = module.iam.runner_admin_role_arn
+  github_repo_url          = "https://github.com/${var.github_repository_owner}/${var.github_repository_name}.git"
+  github_connection_arn    = var.github_connection_arn
+  github_branch            = var.github_branch
+  compute_type             = var.compute_type
+  build_image              = var.build_image
+  build_timeout            = var.build_timeout
+  queued_timeout           = var.queued_timeout
+  allowed_workflow_pattern = var.allowed_workflow_pattern
 }
 
-resource "aws_iam_policy" "s3" {
-  name   = "${var.role_name}-s3"
-  policy = data.aws_iam_policy_document.s3.json
-}
-
-resource "aws_iam_policy" "sm" {
-  name   = "${var.role_name}-sm"
-  policy = data.aws_iam_policy_document.sm.json
-}
-
-/*resource "aws_iam_policy" "boundary" {
-  name   = "${var.role_name}-created-role-boundary"
-  policy = data.aws_iam_policy_document.boundary.json
-}*/
-
-resource "aws_iam_policy" "iam" {
-  name   = "${var.role_name}-iam"
-  policy = data.aws_iam_policy_document.iam.json
-}
-
-resource "aws_iam_policy" "codebuild" {
-  name   = "${var.role_name}-codebuild"
-  policy = data.aws_iam_policy_document.codebuild.json
-}
-
-resource "aws_iam_role_policy_attachment" "execution" {
-  for_each = {
-    eks       = aws_iam_policy.eks.arn
-    network   = aws_iam_policy.network.arn
-    s3        = aws_iam_policy.s3.arn
-    iam       = aws_iam_policy.iam.arn
-    sm        = aws_iam_policy.sm.arn
-    codebuild = aws_iam_policy.codebuild.arn
-  }
-  role       = aws_iam_role.terraform_prod.name
-  policy_arn = each.value
-}
-
-#**Permission assume for user
-resource "aws_iam_user_policy" "assume" {
-  name = "AssumeTerraformProdRole"
-  user = var.bootstrap_user
-  policy = jsonencode({
-    Version = "2012-10-17"
-    Statement = [{
-      Effect   = "Allow"
-      Action   = "sts:AssumeRole"
-      Resource = aws_iam_role.terraform_prod.arn
-    }]
-  })
-}

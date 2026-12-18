@@ -1,0 +1,101 @@
+name: Infrastructure Runner Setup
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'iaac_repo/terraform_deployment_platform/**'
+      - '.github/workflows/infra_runner_setup.yml'
+  workflow_dispatch:
+    inputs:
+      terraform_action:
+        description: Terraform operation
+        type: choice
+        required: true
+        default: plan
+        options:
+          - plan
+          - apply
+      iam_permissions_confirmed:
+        description: Confirm administration runner state access and permission to assume terraformProdRole
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: infrastructure-runner-setup
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ap-southeast-2
+  AWS_DEFAULT_REGION: ap-southeast-2
+  TF_IN_AUTOMATION: "true"
+  TF_INPUT: "false"
+  TF_VAR_aws_region: ap-southeast-2
+  TF_VAR_account_id: "731770490737"
+  TF_VAR_terraform_role_arn: arn:aws:iam::731770490737:role/terraformProdRole
+  TF_VAR_codebuild_project_name: eks-infrastructure-runner
+  TF_VAR_github_repository_url: https://github.com/thisara/kubernetes_prod
+  TF_VAR_github_connection_arn: arn:aws:codeconnections:ap-southeast-2:731770490737:connection/4013da43-3bd4-46f4-a3e7-29ec9057da66
+  TF_VAR_tags: '{"Environment":"production","Project":"file-api","Component":"deployment-platform","ManagedBy":"Terraform"}'
+
+jobs:
+  terraform:
+    if: ${{ github.ref == 'refs/heads/master' && (github.event_name == 'push' || inputs.iam_permissions_confirmed) }}
+    runs-on:
+      - codebuild-runner-administration-runner-${{ github.run_id }}-${{ github.run_attempt }}
+    timeout-minutes: 60
+    defaults:
+      run:
+        shell: bash
+        working-directory: iaac_repo/terraform_deployment_platform
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify AWS account
+        run: |
+          set -euo pipefail
+          test "$(aws sts get-caller-identity --query Account --output text)" = 731770490737
+
+      - name: Verify existing Terraform state
+        run: |
+          aws s3api head-object \
+            --bucket file-api-bootstrap-tf-state \
+            --key deployment-platform/terraform.tfstate >/dev/null || {
+              echo 'Cannot access the existing deployment-platform state; check the state and admin runner permissions.' >&2
+              exit 1
+            }
+
+      - name: Verify deployment role access
+        run: |
+          aws sts assume-role \
+            --role-arn "$TF_VAR_terraform_role_arn" \
+            --role-session-name infrastructure-runner-setup-check \
+            --query 'AssumedRoleUser.Arn' --output text >/dev/null || {
+              echo 'Cannot assume the deployment role; check the admin runner policy and deployment role trust.' >&2
+              exit 1
+            }
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ vars.TERRAFORM_VERSION || '1.10.5' }}
+          terraform_wrapper: false
+
+      - name: Initialize Terraform
+        run: terraform init -input=false -lockfile=readonly
+
+      - name: Validate Terraform
+        run: terraform validate
+
+      - name: Plan Terraform changes
+        run: terraform plan -input=false -lock-timeout=5m -out=tfplan
+
+      - name: Apply Terraform changes
+        if: ${{ inputs.terraform_action == 'apply' }}
+        run: terraform apply -input=false -lock-timeout=5m tfplan
