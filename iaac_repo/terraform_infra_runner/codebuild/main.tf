@@ -63,7 +63,7 @@ resource "aws_codebuild_webhook" "infrastructure" {
 
     filter {
       type    = "WORKFLOW_NAME"
-      pattern = "^EKS Infrastructure Deployment$"
+      pattern = "^(EKS Infrastructure Deployment|Destroy EKS Infrastructure)$"
     }
   }
 }

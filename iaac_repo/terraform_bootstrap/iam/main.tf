@@ -5,6 +5,25 @@ resource "aws_iam_role" "terraform_prod" {
   tags                 = { ManagedBy = "bootstrap", Environment = "production" }
 }
 
+resource "aws_iam_role" "terraform_uninstall_prod_infra" {
+  name                 = "terraformUninstallProdInfra"
+  assume_role_policy   = data.aws_iam_policy_document.trust.json
+  max_session_duration = 7200
+  tags                 = { ManagedBy = "bootstrap", Environment = "production" }
+}
+
+resource "aws_iam_role_policy_attachment" "uninstall_infra" {
+  for_each = {
+    eks        = aws_iam_policy.eks.arn
+    network    = aws_iam_policy.network.arn
+    s3         = aws_iam_policy.s3.arn
+    iam        = aws_iam_policy.iam.arn
+    cloudwatch = aws_iam_policy.terraform_cloudwatch.arn
+  }
+  role       = aws_iam_role.terraform_uninstall_prod_infra.name
+  policy_arn = each.value
+}
+
 resource "aws_iam_policy" "eks" {
   name   = "${var.role_name}-eks"
   policy = data.aws_iam_policy_document.eks.json

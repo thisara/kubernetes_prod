@@ -1,3 +1,8 @@
+output "terraform_uninstall_prod_infra_role_arn" {
+  description = "ARN of the production infrastructure uninstall role"
+  value       = module.iam.terraform_uninstall_prod_infra_role_arn
+}
+
 output "terraform_role_arn" {
   description = "ARN of the Terraform production role"
   value       = module.iam.terraform_role_arn
