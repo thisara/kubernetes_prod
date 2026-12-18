@@ -1,2 +1,82 @@
 name: Destroy EKS Infrastructure
 
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Plan or destroy the production infrastructure
+        type: choice
+        required: true
+        default: plan
+        options:
+          - plan
+          - destroy
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: eks-infrastructure-deployment
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION }}
+  TF_IN_AUTOMATION: "true"
+  TF_INPUT: "false"
+
+jobs:
+  terraform:
+    if: github.ref == 'refs/heads/master'
+    runs-on:
+      - codebuild-eks-infrastructure-runner-${{ github.run_id }}-${{ github.run_attempt }}
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+        working-directory: iaac_repo/terraform_infra
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure uninstall credentials
+        uses: aws-actions/configure-aws-credentials@v6.3.0
+        with:
+          role-to-assume: arn:aws:iam::731770490737:role/terraformUninstallProdInfra
+          aws-region: ${{ env.AWS_REGION }}
+          role-session-name: terraform-uninstall-${{ github.run_id }}
+          role-duration-seconds: 7200
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ vars.TERRAFORM_VERSION }}
+          terraform_wrapper: false
+
+      - name: Initialize and validate
+        run: |
+          terraform init -input=false -lockfile=readonly
+          terraform validate
+
+      - name: Plan infrastructure destruction
+        run: |
+          terraform plan -destroy -input=false -lock-timeout=5m -out=tfplan-destroy
+          terraform show -no-color tfplan-destroy
+
+      - name: Refuse to delete runner resources
+        run: |
+          terraform show -json tfplan-destroy | jq -e '
+            [.resource_changes[]? | select(.change.actions | index("delete")) |
+              select(.type == "aws_codebuild_project" or .type == "aws_codebuild_webhook" or
+                ((.type == "aws_iam_role" or .type == "aws_iam_policy") and
+                  ((.change.before.name // "") | test("runner"; "i"))))] | length == 0
+          ' >/dev/null || { echo "Destroy plan includes a runner resource; stopping." >&2; exit 1; }
+
+      - name: Destroy infrastructure
+        if: inputs.action == 'destroy'
+        run: terraform apply -input=false -lock-timeout=5m tfplan-destroy
+
+      - name: Clean up plan
+        if: always()
+        run: rm -f tfplan-destroy
+
