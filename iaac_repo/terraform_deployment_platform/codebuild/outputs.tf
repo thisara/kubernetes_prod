@@ -7,5 +7,5 @@ output "project_arn" {
 }
 
 output "service_role_arn" {
-  value = aws_iam_role.codebuild.arn
+  value = data.aws_iam_role.codebuild.arn
 }

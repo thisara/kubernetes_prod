@@ -18,7 +18,7 @@ on:
           - plan
           - apply
       iam_permissions_confirmed:
-        description: Confirm administration runner state access and permission to assume terraformProdRole
+        description: Confirm administration runner state, CodeBuild, log group and PassRole permissions
         type: boolean
         required: true
         default: false
@@ -37,7 +37,6 @@ env:
   TF_INPUT: "false"
   TF_VAR_aws_region: ap-southeast-2
   TF_VAR_account_id: "731770490737"
-  TF_VAR_terraform_role_arn: arn:aws:iam::731770490737:role/terraformProdRole
   TF_VAR_codebuild_project_name: eks-infrastructure-runner
   TF_VAR_github_repository_url: https://github.com/thisara/kubernetes_prod
   TF_VAR_github_connection_arn: arn:aws:codeconnections:ap-southeast-2:731770490737:connection/4013da43-3bd4-46f4-a3e7-29ec9057da66
@@ -68,16 +67,6 @@ jobs:
             --bucket file-api-bootstrap-tf-state \
             --key deployment-platform/terraform.tfstate >/dev/null || {
               echo 'Cannot access the existing deployment-platform state; check the state and admin runner permissions.' >&2
-              exit 1
-            }
-
-      - name: Verify deployment role access
-        run: |
-          aws sts assume-role \
-            --role-arn "$TF_VAR_terraform_role_arn" \
-            --role-session-name infrastructure-runner-setup-check \
-            --query 'AssumedRoleUser.Arn' --output text >/dev/null || {
-              echo 'Cannot assume the deployment role; check the admin runner policy and deployment role trust.' >&2
               exit 1
             }
 

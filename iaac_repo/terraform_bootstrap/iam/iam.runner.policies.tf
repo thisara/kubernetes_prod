@@ -254,6 +254,26 @@ data "aws_iam_policy_document" "runner_admin_permissions" {
     ]
   }
 
+  statement {
+    sid       = "DescribeWorkloadLogGroups"
+    effect    = "Allow"
+    actions   = ["logs:DescribeLogGroups"]
+    resources = ["*"]
+  }
+
+  statement {
+    sid    = "ManageWorkloadLogGroups"
+    effect = "Allow"
+    actions = [
+      "logs:CreateLogGroup", "logs:DeleteLogGroup", "logs:PutRetentionPolicy",
+      "logs:DeleteRetentionPolicy", "logs:ListTagsLogGroup", "logs:ListTagsForResource",
+      "logs:TagLogGroup", "logs:UntagLogGroup", "logs:TagResource", "logs:UntagResource"
+    ]
+    resources = [for name in var.workload_runner_names :
+      "arn:aws:logs:${var.aws_region}:${local.runner_admin_account_id}:log-group:/aws/codebuild/${name}"
+    ]
+  }
+
   # --------------------------------------------------
   # Prevent administration runner self-modification
   # --------------------------------------------------
