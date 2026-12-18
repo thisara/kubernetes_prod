@@ -5,7 +5,7 @@ on:
     branches:
       - master
     paths:
-      - 'iaac_repo/terraform/**'
+      - 'iaac_repo/terraform_infra/**'
       - '.github/workflows/infra_deployment.yml'
   workflow_dispatch:
     inputs:
@@ -46,7 +46,7 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: iaac_repo/terraform
+        working-directory: iaac_repo/terraform_infra
 
     steps:
       # ---------------------------------------------------
