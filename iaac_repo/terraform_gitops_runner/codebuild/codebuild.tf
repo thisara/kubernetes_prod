@@ -4,10 +4,10 @@ resource "aws_cloudwatch_log_group" "gitops_runner" {
 }
 
 resource "aws_codebuild_project" "gitops_runner" {
-  name          = "eks-gitops-runner"
-  description   = "GitHub Actions runner for private EKS GitOps deployments"
-  service_role  = aws_iam_role.gitops_codebuild.arn
-  build_timeout = 30
+  name           = "eks-gitops-runner"
+  description    = "GitHub Actions runner for private EKS GitOps deployments"
+  service_role   = aws_iam_role.gitops_codebuild.arn
+  build_timeout  = 30
   queued_timeout = 30
 
   artifacts {
