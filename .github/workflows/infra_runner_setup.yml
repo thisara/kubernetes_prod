@@ -5,7 +5,7 @@ on:
     branches:
       - master
     paths:
-      - 'iaac_repo/terraform_deployment_platform/**'
+      - 'iaac_repo/terraform_infra_runner/**'
       - '.github/workflows/infra_runner_setup.yml'
   workflow_dispatch:
     inputs:
@@ -51,7 +51,7 @@ jobs:
     defaults:
       run:
         shell: bash
-        working-directory: iaac_repo/terraform_deployment_platform
+        working-directory: iaac_repo/terraform_infra_runner
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4

@@ -4,6 +4,9 @@ on:
   push:
     branches:
       - master
+    paths:
+      - 'iaac_repo/terraform/**'
+      - '.github/workflows/infra_deployment.yml'
   workflow_dispatch:
     inputs:
       terraform_action:
