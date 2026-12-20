@@ -1,0 +1,68 @@
+name: GitOps Prerequisites Cleanup
+
+on:
+  workflow_dispatch:
+    inputs:
+      action:
+        description: Plan or destroy the GitOps prerequisites
+        required: true
+        type: choice
+        default: plan
+        options: [plan, destroy]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: gitops-prerequisites
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION }}
+  TF_IN_AUTOMATION: "true"
+  TF_INPUT: "false"
+
+jobs:
+  terraform:
+    if: github.ref == 'refs/heads/master'
+    runs-on:
+      - codebuild-eks-infrastructure-runner-${{ github.run_id }}-${{ github.run_attempt }}
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+        working-directory: iaac_repo/terraform_gitops
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure AWS credentials
+        uses: aws-actions/configure-aws-credentials@v6.3.0
+        with:
+          role-to-assume: ${{ vars.AWS_TERRAFORM_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+
+      - name: Set up Terraform
+        uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ vars.TERRAFORM_VERSION || '1.10.5' }}
+          terraform_wrapper: false
+
+      - name: Initialize and validate
+        run: |
+          terraform init -input=false -lockfile=readonly
+          terraform validate
+
+      - name: Plan prerequisites cleanup
+        run: |
+          terraform plan -destroy -input=false -lock-timeout=5m -out=tfplan-destroy
+          terraform show -no-color tfplan-destroy
+
+      - name: Destroy prerequisites
+        if: inputs.action == 'destroy'
+        run: terraform apply -input=false -lock-timeout=5m tfplan-destroy
+
+      - name: Clean up plan
+        if: always()
+        run: rm -f tfplan-destroy
