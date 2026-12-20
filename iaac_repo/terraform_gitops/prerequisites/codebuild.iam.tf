@@ -58,7 +58,7 @@ data "aws_iam_policy_document" "gitops_codebuild" {
     ]
 
     resources = [
-      "${aws_cloudwatch_log_group.gitops_runner.arn}:*"
+      "arn:aws:logs:${data.aws_region.gitops_runner.name}:${data.aws_caller_identity.gitops_runner.account_id}:log-group:/aws/codebuild/eks-gitops-runner:*"
     ]
   }
 

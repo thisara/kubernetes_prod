@@ -27,6 +27,9 @@ env:
   AWS_DEFAULT_REGION: ap-southeast-2
   TF_IN_AUTOMATION: "true"
   TF_INPUT: "false"
+  TF_VAR_vpc_id: ${{ vars.GITOPS_VPC_ID }}
+  TF_VAR_private_subnet_ids: ${{ vars.GITOPS_PRIVATE_SUBNET_IDS }}
+  TF_VAR_gitops_runner_security_group_id: ${{ vars.GITOPS_RUNNER_SECURITY_GROUP_ID }}
 
 jobs:
   terraform:

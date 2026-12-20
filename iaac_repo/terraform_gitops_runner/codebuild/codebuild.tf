@@ -6,7 +6,7 @@ resource "aws_cloudwatch_log_group" "gitops_runner" {
 resource "aws_codebuild_project" "gitops_runner" {
   name           = "eks-gitops-runner"
   description    = "GitHub Actions runner for private EKS GitOps deployments"
-  service_role   = aws_iam_role.gitops_codebuild.arn
+  service_role   = "arn:aws:iam::731770490737:role/terraform-managed/eks-gitops-codebuild-role"
   build_timeout  = 30
   queued_timeout = 30
 
@@ -36,7 +36,7 @@ resource "aws_codebuild_project" "gitops_runner" {
   vpc_config {
     vpc_id             = var.vpc_id
     subnets            = var.private_subnet_ids
-    security_group_ids = [aws_security_group.gitops_runner.id]
+    security_group_ids = [var.gitops_runner_security_group_id]
   }
 
   logs_config {
@@ -53,10 +53,7 @@ resource "aws_codebuild_project" "gitops_runner" {
     Purpose   = "EKS GitOps Deployment"
   }
 
-  depends_on = [
-    aws_iam_role_policy.gitops_codebuild,
-    aws_vpc_security_group_ingress_rule.eks_from_gitops
-  ]
+
 }
 
 resource "aws_codebuild_webhook" "gitops_runner" {
