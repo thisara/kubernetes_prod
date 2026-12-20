@@ -1,0 +1,55 @@
+name: GitOps Prerequisites Deployment
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'iaac_repo/terraform_gitops/**'
+      - '.github/workflows/gitops_prerequisites.yml'
+  workflow_dispatch:
+    inputs:
+      terraform_action:
+        description: Terraform operation
+        type: choice
+        required: true
+        default: plan
+        options: [plan, apply]
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: gitops-prerequisites
+  cancel-in-progress: false
+
+env:
+  AWS_REGION: ${{ vars.AWS_REGION }}
+  TF_IN_AUTOMATION: "true"
+  TF_INPUT: "false"
+
+jobs:
+  terraform:
+    if: github.ref == 'refs/heads/master'
+    runs-on:
+      - codebuild-eks-infrastructure-runner-${{ github.run_id }}-${{ github.run_attempt }}
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+        working-directory: iaac_repo/terraform_gitops
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v6.3.0
+        with:
+          role-to-assume: ${{ vars.AWS_TERRAFORM_ROLE_ARN }}
+          aws-region: ${{ env.AWS_REGION }}
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: ${{ vars.TERRAFORM_VERSION || '1.10.5' }}
+          terraform_wrapper: false
+      - run: terraform init -input=false -lockfile=readonly
+      - run: terraform validate
+      - run: terraform plan -input=false -lock-timeout=5m -out=tfplan
+      - if: inputs.terraform_action == 'apply'
+        run: terraform apply -input=false -lock-timeout=5m tfplan
